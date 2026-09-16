@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MediTrack" />
+  <title>MediTrack</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">DAILY MEDICATION TRACKER</p>
+        <h1>MediTrack</h1>
+        <p id="todayLabel" class="today-label"></p>
+      </div>
+      <button id="installBtn" class="ghost-button" hidden>Install</button>
+    </header>
+
+    <section class="summary-card" aria-label="Daily medication summary">
+      <div class="summary-main">
+        <div>
+          <p class="summary-label">Today's progress</p>
+          <p class="summary-number"><span id="doneCount">0</span>/<span id="totalCount">0</span></p>
+          <p id="summaryText" class="summary-text">No doses taken yet.</p>
+        </div>
+        <div class="remaining-badge">
+          <span id="remainingCount">0</span>
+          <small>remaining</small>
+        </div>
+      </div>
+      <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+    </section>
+
+    <section class="quick-actions">
+      <button id="markAllBtn" class="secondary-button">Mark all taken</button>
+      <button id="resetTodayBtn" class="secondary-button danger-lite">Clear today</button>
+    </section>
+
+    <section id="schedule" class="schedule"></section>
+
+    <section class="history-section">
+      <div class="section-title-row"><div><p class="eyebrow">RECENT DAYS</p><h2>History</h2></div></div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <section class="info-card">
+      <strong>Important</strong>
+      <p>This tracker follows the schedule you entered. It does not change medical instructions or decide when a flexible dose should be taken.</p>
+      <p>AIG pea is intentionally shown as two separate “before a meal” doses because no specific two meals were assigned.</p>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
