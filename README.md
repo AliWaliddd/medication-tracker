@@ -9,9 +9,9 @@ Current schedule:
 - Esomium — once before breakfast
 - Pumpizan — once after dinner
 - AIG amylase — 3x/day before meals; 1 spoon
-- Lactogemikan — once any time
-- Quatro — once any time
-- AIG pea — 2x/day before a meal (kept flexible)
+- Lactogemikan — once before sleep
+- Quatro — once before sleep
+- AIG pea — 2x/day: once before breakfast and once before dinner
 - Nithalo — once after breakfast
 - Averocoxib — once before breakfast
 - Gastreq — 3x/day after meals
