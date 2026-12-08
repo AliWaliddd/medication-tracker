@@ -1,62 +1,45 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f766e" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="MediTrack" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MediTrack">
   <title>MediTrack</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="icon.svg" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="app-shell">
     <header class="hero">
-      <div>
-        <p class="eyebrow">DAILY MEDICATION TRACKER</p>
-        <h1>MediTrack</h1>
-        <p id="todayLabel" class="today-label"></p>
-      </div>
-      <button id="installBtn" class="ghost-button" hidden>Install</button>
+      <div><p class="eyebrow">YOUR MEDICATION CHECKLIST</p><h1>MediTrack<span>.</span></h1><p class="day-label">Medication day · <strong id="dayLabel"></strong></p></div>
+      <button id="installBtn" class="outline-button" hidden>Install</button>
     </header>
-
-    <section class="summary-card" aria-label="Daily medication summary">
+    <p id="storageWarning" class="warning" role="alert" hidden>Local storage is unavailable. Your saved marks cannot be safely loaded or updated. Try reopening the app in a browser with storage enabled.</p>
+    <section class="summary-card" aria-label="Medication day progress">
       <div class="summary-main">
-        <div>
-          <p class="summary-label">Today's progress</p>
-          <p class="summary-number"><span id="doneCount">0</span>/<span id="totalCount">0</span></p>
-          <p id="summaryText" class="summary-text">No doses taken yet.</p>
-        </div>
-        <div class="remaining-badge">
-          <span id="remainingCount">0</span>
-          <small>remaining</small>
-        </div>
+        <div><p class="summary-label">Doses recorded</p><p class="summary-number"><span id="doneCount">0</span><span class="total">/<span id="totalCount">18</span></span></p></div>
+        <div class="remaining"><strong id="remainingCount">18</strong><span>remaining</span></div>
       </div>
-      <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+      <div id="progressTrack" class="progress-track" role="progressbar" aria-label="Doses recorded" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0"><div id="progressBar"></div></div>
+      <p id="summaryText" class="summary-text" aria-live="polite"></p>
     </section>
-
-    <section class="quick-actions">
-      <button id="markAllBtn" class="secondary-button">Mark all taken</button>
-      <button id="resetTodayBtn" class="secondary-button danger-lite">Clear today</button>
-    </section>
-
-    <section id="schedule" class="schedule"></section>
-
-    <section class="history-section">
-      <div class="section-title-row"><div><p class="eyebrow">RECENT DAYS</p><h2>History</h2></div></div>
-      <div id="historyList" class="history-list"></div>
-    </section>
-
-    <section class="info-card">
-      <strong>Important</strong>
-      <p>This tracker follows the schedule you entered. It does not change medical instructions or decide when a flexible dose should be taken.</p>
-    </section>
+    <p id="overnightNote" class="overnight" hidden>Past midnight? Your previous medication day is still active. Your checklist has not reset.</p>
+    <p id="scheduleCorrectionNote" class="warning" role="status" hidden>A Liliox lunch mark exists from the previous schedule. It is retained separately, not moved to breakfast or counted in the corrected checklist. Review your actual doses before recording another one; do not take an extra dose just to complete the checklist.</p>
+    <nav class="meal-nav" aria-label="Jump to meal">
+      <a id="nav-breakfast" href="#breakfast">Breakfast</a><a id="nav-lunch" href="#lunch">Lunch</a><a id="nav-dinner" href="#dinner">Dinner</a>
+    </nav>
+    <div class="schedule-toolbar"><h2>My schedule</h2><div class="filter" aria-label="Filter doses"><button id="allFilter" aria-pressed="true">All</button><button id="pendingFilter" aria-pressed="false">Remaining</button></div></div>
+    <section id="schedule" aria-label="Medication checklist"></section>
+    <details class="history-section"><summary>Medication history</summary><div id="historyList"></div></details>
+    <p class="footnote">Only record doses you have actually taken. Follow your prescription for amounts and timing. Records stay on this browser/device.</p>
   </main>
+  <footer class="day-actions"><div class="day-actions-inner"><p>Never resets at midnight. Start a new day only when you're ready.</p><button id="finishBtn" class="finish-button">Finish day &amp; start new day</button></div></footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
